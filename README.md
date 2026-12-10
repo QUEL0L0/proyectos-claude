@@ -1,14 +1,19 @@
 # Proyectos de Claude
 
-Repositorio con 32 programas Java/Processing y 5 proyectos web reconstruidos. Consulta las carpetas `java/`, `web/` y `documentacion/`.
+Repositorio público destinado a reunir 32 programas Java/Processing y 5 proyectos web reconstruidos.
 
-> Nota: algunos programas Java se reconstruyeron a partir de fragmentos y parches disponibles; no todos representan una copia exacta del proyecto original.
+## Estado de publicación
 
-## Proyectos web
-- Clash Royale Companion
-- Tracker de oro y criptomonedas
-- Gestor de código
-- Space Runner
-- FitLife
+Por ahora solo está publicado este README. El código fuente de los proyectos todavía no se ha transferido al repositorio y GitHub Pages no está configurado. No uses los proyectos como si ya estuvieran disponibles aquí.
 
-Los proyectos web se publican mediante GitHub Pages cuando el despliegue esté configurado y verificado. Los programas Java/Processing requieren ejecución local con el entorno correspondiente.
+## Contenido previsto
+
+- `java/`: 32 programas Java/Processing y sus instrucciones de ejecución local.
+- `web/`: cinco proyectos web independientes y una página índice.
+- `originales/`: materiales fuente recuperados.
+- `documentacion/`: inventario, pruebas y notas de reconstrucción.
+
+## Notas
+
+- Algunos programas Java son reconstrucciones hechas a partir de fragmentos y parches; no todos son copias exactas del proyecto original.
+- Los programas Java/Swing requieren ejecución local con el entorno correspondiente. GitHub Pages solo podrá alojar los proyectos web estáticos.
