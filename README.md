@@ -1,19 +1,25 @@
-# Proyectos de Claude
+# Proyectos
 
-Repositorio público destinado a reunir 32 programas Java/Processing y 5 proyectos web reconstruidos.
+Repositorio público para reunir 32 programas Java y cinco proyectos web reconstruidos.
 
-## Estado de publicación
+## Cómo completar la publicación
 
-Por ahora solo está publicado este README. El código fuente de los proyectos todavía no se ha transferido al repositorio y GitHub Pages no está configurado. No uses los proyectos como si ya estuvieran disponibles aquí.
+1. Sube el archivo **codigos_claude_completos.zip** a la raíz del repositorio.
+2. GitHub Actions lo extraerá y organizará automáticamente en las carpetas `java/`, `web/`, `originales/` y `documentacion/`.
+3. El mismo proceso publicará los cinco proyectos web mediante GitHub Pages y retirará el ZIP del repositorio después de extraerlo.
 
-## Contenido previsto
+El proceso automático ya está preparado en [importar-proyectos.yml](.github/workflows/importar-proyectos.yml). La publicación todavía no se ha ejecutado porque el ZIP aún no está en el repositorio.
 
-- `java/`: 32 programas Java/Processing y sus instrucciones de ejecución local.
-- `web/`: cinco proyectos web independientes y una página índice.
-- `originales/`: materiales fuente recuperados.
-- `documentacion/`: inventario, pruebas y notas de reconstrucción.
+## Estructura prevista
 
-## Notas
+- `java/src/`: programas Java Swing.
+- `java/originales/`: artefactos fuente originales recuperados.
+- `web/`: cinco proyectos web y página índice.
+- `originales/web/`: exportaciones originales de los proyectos web.
+- `documentacion/`: inventario, informes y pruebas.
 
-- Algunos programas Java son reconstrucciones hechas a partir de fragmentos y parches; no todos son copias exactas del proyecto original.
-- Los programas Java/Swing requieren ejecución local con el entorno correspondiente. GitHub Pages solo podrá alojar los proyectos web estáticos.
+## Notas importantes
+
+- Los programas Java/Swing requieren JDK 17 o posterior y se ejecutan localmente; GitHub Pages no ejecuta aplicaciones Java de escritorio.
+- Algunos programas son reconstrucciones hechas a partir de fragmentos, parches o artefactos incompletos. No todos son copias exactas de los proyectos originales.
+- Los proyectos web pueden depender de servicios externos o APIs y sus límites se describen en sus respectivos README.
