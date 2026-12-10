@@ -75,10 +75,6 @@ jobs:
           Consulta documentacion/manifest.json para relacionar nombres y proyectos. Las reconstrucciones no garantizan equivalencia exacta con proyectos originales incompletos; se conservan los artefactos originales disponibles en originales/.
           MD
           rm -f codigos_claude_completos*.zip
-      - name: Configurar GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Guardar archivos importados
         run: |
           set -euo pipefail
@@ -89,9 +85,3 @@ jobs:
             git commit -m "Importar proyectos Java y web"
             git push
           fi
-      - name: Preparar sitio de GitHub Pages
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: web
-      - name: Publicar GitHub Pages
-        uses: actions/deploy-pages@v4
