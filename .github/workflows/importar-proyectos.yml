@@ -81,7 +81,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add java documentacion web originales
+          git add -A java documentacion web originales codigos_claude_completos.zip
           if ! git diff --cached --quiet; then
             git commit -m "Importar proyectos Java y web"
             git push
