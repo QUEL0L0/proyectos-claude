@@ -1,0 +1,142 @@
+[
+  {
+    "id": "clash-royale-companion",
+    "title": "Clash Royale Companion App",
+    "type": "application/vnd.ant.react",
+    "conversation": "Clash Royale Companion App",
+    "updates": [
+      {
+        "conversation": "Clash Royale Companion App",
+        "applied": "replace",
+        "old_len": 25,
+        "new_len": 7912
+      }
+    ],
+    "filename": "clash-royale-companion.jsx"
+  },
+  {
+    "id": "crypto_metals_tracker",
+    "title": "Tracker de Oro, Plata y Criptomonedas",
+    "type": "text/html",
+    "conversation": "Real-Time Asset Price Tracker App",
+    "updates": [],
+    "filename": "crypto_metals_tracker.html"
+  },
+  {
+    "id": "code-manager-app",
+    "title": "Gestor de Código Personal",
+    "type": "text/html",
+    "conversation": "Personal Code Management App",
+    "updates": [],
+    "filename": "code-manager-app.html"
+  },
+  {
+    "id": "space_runner_game",
+    "title": "Space Runner - Juego 2D Móvil",
+    "type": "text/html",
+    "conversation": "Mobile 2D Game Creation",
+    "updates": [],
+    "filename": "space_runner_game.html"
+  },
+  {
+    "id": "servicios_html",
+    "title": "servicios.html",
+    "type": "application/vnd.ant.code",
+    "conversation": "Improve Services Page Structure and Styling",
+    "updates": [],
+    "filename": "servicios_html.css"
+  },
+  {
+    "id": "1",
+    "title": "estilo.css",
+    "type": "application/vnd.ant.code",
+    "conversation": "Improve Services, Activities, and Nutrition Pages",
+    "updates": [],
+    "filename": "1.css"
+  },
+  {
+    "id": "politica_html",
+    "title": "politica.html",
+    "type": "text/html",
+    "conversation": "Enhancing Fitness Website Sections",
+    "updates": [],
+    "filename": "politica_html.html"
+  },
+  {
+    "id": "index_html",
+    "title": "index.html",
+    "type": "text/html",
+    "conversation": "Enhancing Fitness Website Sections",
+    "updates": [],
+    "filename": "index_html.html"
+  },
+  {
+    "id": "index-html",
+    "title": "index.html (antes pag2.html)",
+    "type": "text/html",
+    "conversation": "Gym and Fitness Website Redesign",
+    "updates": [],
+    "filename": "index-html.html"
+  },
+  {
+    "id": "servicios-html",
+    "title": "servicios.html (antes index.html)",
+    "type": "text/html",
+    "conversation": "Gym and Fitness Website Redesign",
+    "updates": [
+      {
+        "conversation": "Gym and Fitness Website Redesign",
+        "applied": "replace",
+        "old_len": 2993,
+        "new_len": 7245
+      }
+    ],
+    "filename": "servicios-html.html"
+  },
+  {
+    "id": "actividades-html",
+    "title": "actividades.html (antes pag3.html)",
+    "type": "text/html",
+    "conversation": "Gym and Fitness Website Redesign",
+    "updates": [
+      {
+        "conversation": "Gym and Fitness Website Redesign",
+        "applied": "replace",
+        "old_len": 2876,
+        "new_len": 7732
+      }
+    ],
+    "filename": "actividades-html.html"
+  },
+  {
+    "id": "nutricion-html",
+    "title": "nutricion.html (antes pag4.html)",
+    "type": "text/html",
+    "conversation": "Gym and Fitness Website Redesign",
+    "updates": [
+      {
+        "conversation": "Gym and Fitness Website Redesign",
+        "applied": "full-replacement",
+        "old_len": 0,
+        "new_len": 2717
+      }
+    ],
+    "filename": "nutricion-html.html"
+  },
+  {
+    "id": "estilowebb-css",
+    "title": "estilowebb.css (actualizado)",
+    "type": "application/vnd.ant.code",
+    "conversation": "Gym and Fitness Website Redesign",
+    "updates": [],
+    "filename": "estilowebb-css.css"
+  },
+  {
+    "id": "estilowebv-css",
+    "title": "estilowebv.css (actualizado)",
+    "type": "application/vnd.ant.code",
+    "conversation": "Gym and Fitness Website Redesign",
+    "updates": [],
+    "filename": "estilowebv-css.css"
+  }
+]

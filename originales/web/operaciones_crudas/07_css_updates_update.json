@@ -1,0 +1,15 @@
+{
+  "conversation": "Contact Form Dropdown with Email Link",
+  "conversation_index": 15,
+  "message_index": 1,
+  "content_index": 3,
+  "input": {
+    "id": "css_updates",
+    "type": "application/vnd.ant.code",
+    "title": "Actualización CSS para el menú desplegable",
+    "command": "update",
+    "content": "#contactDropdown {\n  display: none;\n  position: absolute;\n  right: 0;\n  background-color: #f9f9f9;\n  min-width: 250px;\n  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);\n  z-index: 10;\n  padding: 15px;\n  border-radius: 8px;\n  margin-top: 10px;\n}\n\n#contactDropdown h4 {\n  color: #00b09b;\n  margin-top: 0;\n}\n\n#contactDropdown a {\n  color: #00b09b;\n  text-decoration: none;\n}\n\n#contactDropdown a:hover {\n  text-decoration: underline;\n}",
+    "language": "css",
+    "version_uuid": "49b48d8a-4d3a-4488-82dd-e67a70d5918b"
+  }
+}

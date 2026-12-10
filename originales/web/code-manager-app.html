@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Código Personal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 300px;
+            background: #252526;
+            border-right: 1px solid #3c3c3c;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: #2d2d30;
+            padding: 15px 20px;
+            border-bottom: 1px solid #3c3c3c;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: #4fc3f7;
+            font-size: 1.5em;
+            margin-right: auto;
+        }
+
+        .btn {
+            background: #0e639c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background: #1177bb;
+        }
+
+        .btn-success {
+            background: #16a085;
+        }
+
+        .btn-success:hover {
+            background: #1abc9c;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .editor-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .editor-tabs {
+            background: #2d2d30;
+            border-bottom: 1px solid #3c3c3c;
+            display: flex;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: #3c3c3c;
+            border-right: 1px solid #1e1e1e;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 150px;
+            color: #cccccc;
+        }
+
+        .tab.active {
+            background: #1e1e1e;
+            color: #4fc3f7;
+        }
+
+        .tab-close {
+            color: #999;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .tab-close:hover {
+            color: #e74c3c;
+        }
+
+        .editor {
+            flex: 1;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border: none;
+            padding: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: none;
+            outline: none;
+        }
+
+        .file-list {
+            margin-top: 20px;
+        }
+
+        .file-item {
+            padding: 10px;
+            background: #3c3c3c;
+            margin: 5px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+
+        .file-item:hover {
+            background: #4d4d4d;
+        }
+
+        .file-item.active {
+            background: #0e639c;
+        }
+
+        .file-name {
+            flex: 1;
+            margin-right: 10px;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .file-actions button {
+            background: transparent;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 2px;
+        }
+
+        .file-actions button:hover {
+            color: #e74c3c;
+        }
+
+        .new-file-form {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #3c3c3c;
+            border-radius: 4px;
+        }
+
+        .new-file-form input, .new-file-form select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            background: #1e1e1e;
+            color: #e0e0e0;
+            border: 1px solid #555;
+            border-radius: 4px;
+        }
+
+        .language-indicator {
+            background: #555;
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            background: #1e1e1e;
+            color: #e0e0e0;
+            border: 1px solid #555;
+            border-radius: 4px;
+        }
+
+        .no-files {
+            text-align: center;
+            color: #999;
+            padding: 40px 20px;
+        }
+
+        .export-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #3c3c3c;
+            border-radius: 4px;
+        }
+
+        .stats {
+            background: #2d2d30;
+            padding: 10px 20px;
+            border-top: 1px solid #3c3c3c;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="new-file-form">
+                <h3 style="color: #4fc3f7; margin-bottom: 10px;">Nuevo Archivo</h3>
+                <input type="text" id="fileName" placeholder="nombre-archivo.js" />
+                <select id="languageSelect">
+                    <option value="javascript">JavaScript</option>
+                    <option value="python">Python</option>
+                    <option value="html">HTML</option>
+                    <option value="css">CSS</option>
+                    <option value="java">Java</option>
+                    <option value="cpp">C++</option>
+                    <option value="php">PHP</option>
+                    <option value="sql">SQL</option>
+                    <option value="json">JSON</option>
+                    <option value="txt">Texto</option>
+                </select>
+                <button class="btn btn-success" onclick="createNewFile()">Crear Archivo</button>
+            </div>
+
+            <input type="text" class="search-box" id="searchBox" placeholder="Buscar archivos..." onkeyup="searchFiles()">
+
+            <div class="export-section">
+                <h3 style="color: #4fc3f7; margin-bottom: 10px;">Gestión</h3>
+                <button class="btn" onclick="exportAllFiles()">Exportar Todo</button>
+                <button class="btn" onclick="importFiles()">Importar</button>
+                <input type="file" id="importInput" style="display: none;" accept=".json" onchange="handleImport()">
+            </div>
+
+            <div class="file-list">
+                <h3 style="color: #4fc3f7; margin-bottom: 10px;">Archivos</h3>
+                <div id="filesList"></div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h1>🧑‍💻 Gestor de Código Personal</h1>
+                <div>
+                    <button class="btn" id="saveBtn" onclick="saveCurrentFile()" disabled>Guardar</button>
+                    <button class="btn btn-danger" onclick="deleteCurrentFile()" disabled>Eliminar</button>
+                </div>
+            </div>
+
+            <div class="editor-tabs" id="editorTabs"></div>
+
+            <div class="editor-container">
+                <textarea id="codeEditor" class="editor" placeholder="Selecciona un archivo o crea uno nuevo para empezar a escribir código..."></textarea>
+            </div>
+
+            <div class="stats">
+                <div>Archivos: <span id="fileCount">0</span></div>
+                <div>Líneas: <span id="lineCount">0</span></div>
+                <div>Caracteres: <span id="charCount">0</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sistema de gestión de archivos
+        let files = {};
+        let currentFile = null;
+        let openTabs = [];
+
+        // Cargar archivos guardados al iniciar
+        window.onload = function() {
+            loadFiles();
+            updateFilesList();
+            updateStats();
+        };
+
+        function loadFiles() {
+            const savedFiles = localStorage.getItem('codeManagerFiles');
+            if (savedFiles) {
+                files = JSON.parse(savedFiles);
+            }
+        }
+
+        function saveFiles() {
+            localStorage.setItem('codeManagerFiles', JSON.stringify(files));
+        }
+
+        function createNewFile() {
+            const fileName = document.getElementById('fileName').value.trim();
+            const language = document.getElementById('languageSelect').value;
+            
+            if (!fileName) {
+                alert('Por favor, ingresa un nombre para el archivo');
+                return;
+            }
+
+            if (files[fileName]) {
+                alert('Ya existe un archivo con ese nombre');
+                return;
+            }
+
+            files[fileName] = {
+                content: '',
+                language: language,
+                created: new Date().toISOString(),
+                modified: new Date().toISOString()
+            };
+
+            saveFiles();
+            updateFilesList();
+            openFile(fileName);
+            
+            // Limpiar formulario
+            document.getElementById('fileName').value = '';
+            updateStats();
+        }
+
+        function openFile(fileName) {
+            if (!files[fileName]) return;
+
+            currentFile = fileName;
+            
+            // Agregar a tabs si no está abierto
+            if (!openTabs.includes(fileName)) {
+                openTabs.push(fileName);
+                updateTabs();
+            }
+
+            // Actualizar contenido del editor
+            document.getElementById('codeEditor').value = files[fileName].content;
+            
+            // Habilitar botones
+            document.getElementById('saveBtn').disabled = false;
+            document.querySelector('.btn-danger').disabled = false;
+            
+            // Actualizar lista activa
+            updateFilesList();
+            updateStats();
+
+            // Actualizar tabs activos
+            updateTabs();
+        }
+
+        function updateTabs() {
+            const tabsContainer = document.getElementById('editorTabs');
+            tabsContainer.innerHTML = '';
+
+            openTabs.forEach(fileName => {
+                const tab = document.createElement('div');
+                tab.className = 'tab' + (fileName === currentFile ? ' active' : '');
+                
+                tab.innerHTML = `
+                    <span class="file-name">${fileName}</span>
+                    <span class="language-indicator">${files[fileName].language}</span>
+                    <span class="tab-close" onclick="closeTab('${fileName}')">&times;</span>
+                `;
+                
+                tab.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('tab-close')) return;
+                    openFile(fileName);
+                });
+                
+                tabsContainer.appendChild(tab);
+            });
+        }
+
+        function closeTab(fileName) {
+            const index = openTabs.indexOf(fileName);
+            if (index > -1) {
+                openTabs.splice(index, 1);
+            }
+
+            if (currentFile === fileName) {
+                if (openTabs.length > 0) {
+                    openFile(openTabs[0]);
+                } else {
+                    currentFile = null;
+                    document.getElementById('codeEditor').value = '';
+                    document.getElementById('saveBtn').disabled = true;
+                    document.querySelector('.btn-danger').disabled = true;
+                }
+            }
+
+            updateTabs();
+            updateFilesList();
+        }
+
+        function saveCurrentFile() {
+            if (!currentFile) return;
+
+            const content = document.getElementById('codeEditor').value;
+            files[currentFile].content = content;
+            files[currentFile].modified = new Date().toISOString();
+            
+            saveFiles();
+            updateStats();
+            alert('Archivo guardado correctamente');
+        }
+
+        function deleteCurrentFile() {
+            if (!currentFile) return;
+            
+            if (confirm(`¿Estás seguro de que quieres eliminar "${currentFile}"?`)) {
+                delete files[currentFile];
+                closeTab(currentFile);
+                saveFiles();
+                updateFilesList();
+                updateStats();
+            }
+        }
+
+        function updateFilesList() {
+            const filesList = document.getElementById('filesList');
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+            
+            const filteredFiles = Object.keys(files).filter(fileName => 
+                fileName.toLowerCase().includes(searchTerm)
+            );
+
+            if (filteredFiles.length === 0) {
+                filesList.innerHTML = '<div class="no-files">No hay archivos</div>';
+                return;
+            }
+
+            filesList.innerHTML = filteredFiles.map(fileName => {
+                const file = files[fileName];
+                return `
+                    <div class="file-item ${currentFile === fileName ? 'active' : ''}" onclick="openFile('${fileName}')">
+                        <div class="file-name">${fileName}</div>
+                        <span class="language-indicator">${file.language}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function searchFiles() {
+            updateFilesList();
+        }
+
+        function updateStats() {
+            const fileCount = Object.keys(files).length;
+            let totalLines = 0;
+            let totalChars = 0;
+
+            Object.values(files).forEach(file => {
+                totalLines += file.content.split('\n').length;
+                totalChars += file.content.length;
+            });
+
+            document.getElementById('fileCount').textContent = fileCount;
+            document.getElementById('lineCount').textContent = totalLines;
+            document.getElementById('charCount').textContent = totalChars;
+        }
+
+        function exportAllFiles() {
+            const dataStr = JSON.stringify(files, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `codigo_backup_${new Date().toISOString().slice(0,10)}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        }
+
+        function importFiles() {
+            document.getElementById('importInput').click();
+        }
+
+        function handleImport() {
+            const file = document.getElementById('importInput').files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedFiles = JSON.parse(e.target.result);
+                    
+                    if (confirm('¿Quieres reemplazar todos los archivos existentes?')) {
+                        files = importedFiles;
+                    } else {
+                        Object.assign(files, importedFiles);
+                    }
+                    
+                    saveFiles();
+                    updateFilesList();
+                    updateStats();
+                    alert('Archivos importados correctamente');
+                } catch (error) {
+                    alert('Error al importar archivos: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Auto-guardar mientras escribes
+        document.getElementById('codeEditor').addEventListener('input', function() {
+            if (currentFile) {
+                // Auto-guardado cada 2 segundos
+                clearTimeout(this.autoSaveTimeout);
+                this.autoSaveTimeout = setTimeout(() => {
+                    files[currentFile].content = this.value;
+                    files[currentFile].modified = new Date().toISOString();
+                    saveFiles();
+                }, 2000);
+            }
+            updateStats();
+        });
+
+        // Atajos de teclado
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                saveCurrentFile();
+            }
+        });
+    </script>
+</body>
+</html>

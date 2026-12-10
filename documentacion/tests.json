@@ -1,0 +1,136 @@
+{
+  "compiled": true,
+  "program_count": 32,
+  "passed": 32,
+  "failed": 0,
+  "tests": [
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Juego Simple Inspirado en Terraria | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Sistema de espadas y boss respawn | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Juego estilo Terraria - C?digo Conceptual | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Juego tipo Terraria en Processing | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Juego de Matem?ticas y Memoria | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Juego de Matem?ticas y Memoria en Processing | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Juego tipo Minecraft en Processing | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Interactive Character with Enhanced Features | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Enhanced Interactive Character Sketch | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Interactive Character with Proper Posture Display | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Interactive Character with Full Features | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Interactive Character with Animations | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Improved Key 3 Functionality | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Interactive Character with Fixed Key 3 Functionality | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Corrected Draw Function | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Fixed Key 3 Functionality | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Simultaneous Postures Rendering | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Performance Optimized Character Sketch | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Rotating Figure with Mouse Hold | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Rotating Figure with Smiley Face | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Smiley Face Function | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Realistic Shaded Smiley Face | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Geometric Shaded Smiley Face | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Rotating Figure with Background Color Change | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Rotating Figure with Background Color Change | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Rotating Figure with Background Color Change | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Souls-Like Game in Processing | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Geometric Humanoid Figures | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Realistic Humanoid Sketch | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Vitruvian Man Geometric Figure | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Humanoid Posture Sketch | model + render initialized"
+    },
+    {
+      "result": "passed",
+      "message": "SELF-TEST OK: Humanoid Posture Sketch | model + render initialized"
+    }
+  ]
+}

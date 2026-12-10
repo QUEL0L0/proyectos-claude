@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FitLife - Tu camino hacia el bienestar</title>
+<meta charset= "utf-8"/>
+<meta name="author" content="Pablo"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel= "stylesheet" type="text/css" href="estilowebv.css"/>
+</head>
+<body>
+
+<div class="header">
+  <h1>FitLife Center</h1>
+  <p>Transforma tu cuerpo, mejora tu vida</p>
+</div>
+<nav>
+<div class="topnav">
+  <a href="index.html">Inicio</a>
+  <a href="servicios.html">Servicios</a>
+  <a href="actividades.html">Actividades</a>
+  <a href="nutricion.html">Nutrición</a>
+  <a href="#" id="contactBtn" style="float:right">Contáctanos</a>
+  <div id="contactDropdown">
+    <h4>Contáctanos</h4>
+    <p>Para cualquier consulta, escríbenos a:</p>
+    <p><a href="mailto:info@fitlifecenter.com">info@fitlifecenter.com</a></p>
+    <form action="mailto:info@fitlifecenter.com" method="post" enctype="text/plain">
+      <input type="text" name="nombre" placeholder="Tu nombre" style="width:100%; padding:8px; margin:5px 0;"><br>
+      <input type="email" name="email" placeholder="Tu email" style="width:100%; padding:8px; margin:5px 0;"><br>
+      <textarea name="mensaje" placeholder="Tu mensaje" style="width:100%; height:80px; padding:8px; margin:5px 0;"></textarea><br>
+      <input type="submit" value="Enviar email" style="background: linear-gradient(to right, #00b09b, #96c93d); color: white; border: none; padding: 10px 15px; border-radius:4px; cursor:pointer;">
+    </form>
+  </div>
+</div>
+</nav>
+
+
+<div class="row">
+  <div class="leftcolumn">
+    <div class="card">
+      <h2>Descubre el nuevo concepto de bienestar</h2>
+      <h5>Entrenamiento personalizado para todos los niveles - Mayo 2025</h5>
+      <div class="fakeimg" style="height:200px;">Imagen de nuestras instalaciones modernas</div>
+      <p>Tu viaje hacia la mejor versión de ti mismo comienza aquí</p>
+      <p>En FitLife Center creemos que el ejercicio no solo transforma tu cuerpo, sino tu vida entera. Nuestros entrenadores certificados diseñan programas adaptados a tus objetivos específicos, ya sea perder peso, ganar masa muscular o mejorar tu resistencia. Con instalaciones de última generación y una comunidad que te apoya, verás resultados sostenibles que van más allá del gimnasio.</p>
+    </div>
+    <div class="card">
+      <h2>Actividades exclusivas para miembros</h2>
+      <h5>Nuevas clases disponibles - Mayo 2025</h5>
+      <div class="fakeimg" style="height:200px;">Imagen de clase grupal de HIIT</div>
+      <p>Descubre nuestras clases grupales que revolucionarán tu rutina</p>
+      <p>Desde yoga terapéutico hasta entrenamiento de alta intensidad (HIIT), nuestras clases grupales están diseñadas para mantenerte motivado mientras alcanzas tus metas de fitness. Nuestros instructores expertos te guiarán en cada paso, asegurando la correcta ejecución y maximizando los beneficios de cada rutina. Además, ofrecemos opciones virtuales para que puedas entrenar desde cualquier lugar.</p>
+    </div>
+  </div>
+  <div class="rightcolumn">
+    <div class="card">
+      <h2>Sobre Nosotros</h2>
+      <div class="fakeimg" style="height:100px;">Equipo de entrenadores</div>
+      <p>FitLife Center nació con la misión de transformar el concepto tradicional de gimnasio. Creemos en un enfoque holístico que integra ejercicio, nutrición y bienestar mental para resultados duraderos.</p>
+    </div>
+    <div class="card">
+      <h3>Programas Populares</h3>
+      <div class="fakeimg"><p>Bootcamp Intensivo</p></div>
+      <div class="fakeimg"><p>Yoga para Principiantes</p></div>
+      <div class="fakeimg"><p>Entrenamiento Funcional</p></div>
+    </div>
+    <div class="card">
+      <h3>Síguenos</h3>
+      <p>Únete a nuestra comunidad en redes sociales para consejos diarios, motivación y promociones exclusivas.</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <h2>FitLife Center - Tu camino hacia el bienestar</h2>
+  <p>© 2025 FitLife Center | Todos los derechos reservados | <a href="#">Política de Privacidad</a> | <a href="#" id="footerContact">Contacto</a></p>
+</div>
+
+<script>
+  document.getElementById('contactBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    var dropdown = document.getElementById('contactDropdown');
+    if (dropdown.style.display === 'block') {
+      dropdown.style.display = 'none';
+    } else {
+      dropdown.style.display = 'block';
+    }
+  });
+  
+  document.getElementById('footerContact').addEventListener('click', function(e) {
+    e.preventDefault();
+    var dropdown = document.getElementById('contactDropdown');
+    dropdown.style.display = 'block';
+    window.scrollTo(0, 0);
+  });
+  
+  window.addEventListener('click', function(e) {
+    if (!e.target.matches('#contactBtn') && !e.target.matches('#footerContact') && !e.target.closest('#contactDropdown')) {
+      var dropdown = document.getElementById('contactDropdown');
+      if (dropdown.style.display === 'block') {
+        dropdown.style.display = 'none';
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

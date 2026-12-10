@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracker Oro, Plata & Crypto</title>
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlRyYWNrZXIgT3JvLCBQbGF0YSAmIENyeXB0byIsCiAgInNob3J0X25hbWUiOiAiUHJpY2VUcmFja2VyIiwKICAiZGVzY3JpcHRpb24iOiAiU2VndWltaWVudG8gZW4gdGllbXBvIHJlYWwgZGUgcHJlY2lvcyBkZSBvcm8sIHBsYXRhIHkgY3JpcHRvbW9uZWRhcyIsCiAgInN0YXJ0X3VybCI6ICIvIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMWExYTFhIiwKICAidGhlbWVfY29sb3IiOiAiI2ZmZDcwMCIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjNhV1IwYUQwaU1qUXdJaUJvWldsbmFIUTlJakkwTUNJZ2RtbGxkMEp2ZUQwaU1DQXdJREkwTUNBeU5EQWlJR1pwYkd3OUlpTm1abVEzTURBaVBnbzhZMmx5WTJ4bElHTjRQU0l4TWpBaUlHTjVQU0l4TWpBaUlISTlJams0SWlBdlBnbzhkR1Y0ZENBNE1DSWdlVDBpTVRNd0lpQjBaWGgwTFdGdVkyaHZjajFpWldkcGJtNXBibWNpUGtjOEwzUmxlSFErUEhSbGVIUWdlRDBpTVRJd0lpQjVQU0l4TlRBaUlIUmxlSFF0WVc1amFHOXlQU0p0YVdSa2JHVWlQbTlzWkR3dmRHVjRkRDQ4TDNOMlp6ND0iLAogICAgICAic2l6ZXMiOiAiMjQweDI0MCIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9CiAgXQp9">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .last-update {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .asset-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .asset-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .gold .asset-icon { background: linear-gradient(135deg, #ffd700, #ffed4e); }
+        .silver .asset-icon { background: linear-gradient(135deg, #c0c0c0, #e8e8e8); color: #333; }
+        .crypto .asset-icon { background: linear-gradient(135deg, #f7931a, #ffb347); }
+
+        .asset-name {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .asset-symbol {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .price-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .change {
+            font-size: 14px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .change.positive {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .change.negative {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .refresh-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #1a1a1a;
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .refresh-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+        }
+
+        .error {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .install-prompt {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .install-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Price Tracker</h1>
+            <div class="last-update" id="lastUpdate">Actualizando...</div>
+        </div>
+
+        <div class="install-prompt" id="installPrompt">
+            <div>📱 ¡Instala esta app en tu móvil!</div>
+            <button class="install-btn" id="installBtn">Instalar App</button>
+        </div>
+
+        <div class="card gold">
+            <div class="asset-header">
+                <div class="asset-icon">🥇</div>
+                <div>
+                    <div class="asset-name">Oro</div>
+                    <div class="asset-symbol">XAU/USD</div>
+                </div>
+            </div>
+            <div class="price-info">
+                <div class="price" id="goldPrice">Cargando...</div>
+                <div class="change" id="goldChange">--</div>
+            </div>
+        </div>
+
+        <div class="card silver">
+            <div class="asset-header">
+                <div class="asset-icon">🥈</div>
+                <div>
+                    <div class="asset-name">Plata</div>
+                    <div class="asset-symbol">XAG/USD</div>
+                </div>
+            </div>
+            <div class="price-info">
+                <div class="price" id="silverPrice">Cargando...</div>
+                <div class="change" id="silverChange">--</div>
+            </div>
+        </div>
+
+        <div class="card crypto">
+            <div class="asset-header">
+                <div class="asset-icon">₿</div>
+                <div>
+                    <div class="asset-name">Bitcoin</div>
+                    <div class="asset-symbol">BTC/USD</div>
+                </div>
+            </div>
+            <div class="price-info">
+                <div class="price" id="btcPrice">Cargando...</div>
+                <div class="change" id="btcChange">--</div>
+            </div>
+        </div>
+
+        <div class="card crypto">
+            <div class="asset-header">
+                <div class="asset-icon">Ξ</div>
+                <div>
+                    <div class="asset-name">Ethereum</div>
+                    <div class="asset-symbol">ETH/USD</div>
+                </div>
+            </div>
+            <div class="price-info">
+                <div class="price" id="ethPrice">Cargando...</div>
+                <div class="change" id="ethChange">--</div>
+            </div>
+        </div>
+
+        <button class="refresh-btn" id="refreshBtn" onclick="updatePrices()">
+            🔄 Actualizar Precios
+        </button>
+
+        <div class="error" id="errorMsg" style="display: none;"></div>
+    </div>
+
+    <script>
+        let deferredPrompt;
+        let pricesData = {};
+
+        // Datos simulados para demostración (en producción usarías APIs reales)
+        function generateSimulatedPrices() {
+            const baseValues = {
+                gold: 2650 + (Math.random() - 0.5) * 100,
+                silver: 31.5 + (Math.random() - 0.5) * 2,
+                btc: 67000 + (Math.random() - 0.5) * 5000,
+                eth: 3800 + (Math.random() - 0.5) * 400
+            };
+
+            const changes = {
+                gold: (Math.random() - 0.5) * 4,
+                silver: (Math.random() - 0.5) * 0.8,
+                btc: (Math.random() - 0.5) * 8,
+                eth: (Math.random() - 0.5) * 6
+            };
+
+            return { prices: baseValues, changes: changes };
+        }
+
+        function formatPrice(price, currency = 'USD') {
+            return new Intl.NumberFormat('es-ES', {
+                style: 'currency',
+                currency: currency,
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(price);
+        }
+
+        function formatChange(change) {
+            const sign = change >= 0 ? '+' : '';
+            return `${sign}${change.toFixed(2)}%`;
+        }
+
+        function updatePriceDisplay(asset, price, change) {
+            const priceElement = document.getElementById(`${asset}Price`);
+            const changeElement = document.getElementById(`${asset}Change`);
+            
+            if (priceElement && changeElement) {
+                priceElement.textContent = formatPrice(price);
+                changeElement.textContent = formatChange(change);
+                changeElement.className = `change ${change >= 0 ? 'positive' : 'negative'}`;
+            }
+        }
+
+        async function updatePrices() {
+            const refreshBtn = document.getElementById('refreshBtn');
+            const errorMsg = document.getElementById('errorMsg');
+            
+            refreshBtn.disabled = true;
+            refreshBtn.textContent = '🔄 Actualizando...';
+            errorMsg.style.display = 'none';
+
+            try {
+                // Simular delay de red
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Generar precios simulados
+                const data = generateSimulatedPrices();
+                
+                updatePriceDisplay('gold', data.prices.gold, data.changes.gold);
+                updatePriceDisplay('silver', data.prices.silver, data.changes.silver);
+                updatePriceDisplay('btc', data.prices.btc, data.changes.btc);
+                updatePriceDisplay('eth', data.prices.eth, data.changes.eth);
+
+                document.getElementById('lastUpdate').textContent = 
+                    `Última actualización: ${new Date().toLocaleTimeString('es-ES')}`;
+
+            } catch (error) {
+                errorMsg.textContent = 'Error al actualizar precios. Intenta de nuevo.';
+                errorMsg.style.display = 'block';
+                console.error('Error:', error);
+            } finally {
+                refreshBtn.disabled = false;
+                refreshBtn.textContent = '🔄 Actualizar Precios';
+            }
+        }
+
+        // PWA Installation
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installPrompt').style.display = 'block';
+        });
+
+        document.getElementById('installBtn').addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    document.getElementById('installPrompt').style.display = 'none';
+                }
+                deferredPrompt = null;
+            }
+        });
+
+        // Auto-refresh every 30 seconds
+        setInterval(updatePrices, 30000);
+
+        // Initial load
+        document.addEventListener('DOMContentLoaded', () => {
+            updatePrices();
+        });
+
+        // Service Worker registration
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgKGUpID0+IHsKICBzZWxmLnNraXBXYWl0aW5nKCk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIChlKSA9PiB7CiAgZS5yZXNwb25kV2l0aChmZXRjaChlLnJlcXVlc3QpKTsKfSk7');
+        }
+    </script>
+</body>
+</html>

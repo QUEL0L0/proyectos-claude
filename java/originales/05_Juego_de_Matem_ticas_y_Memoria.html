@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Matemáticas y Memoria</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f8ff;
+            color: #333;
+        }
+        .container {
+            text-align: center;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+        }
+        .btn {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 10px;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        .operation {
+            font-size: 24px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .input-answer {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 100px;
+            text-align: center;
+            margin: 10px;
+        }
+        .score-container {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .score, .level {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            min-width: 100px;
+        }
+        .sequence-display {
+            margin: 20px 0;
+            min-height: 30px;
+            font-size: 18px;
+        }
+        .highlight {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .wrong {
+            color: #ff0000;
+            font-weight: bold;
+        }
+        .instructions {
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #666;
+            text-align: left;
+        }
+        .timer-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .timer-progress {
+            height: 100%;
+            background-color: #4CAF50;
+            width: 100%;
+            transition: width linear;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Juego de Matemáticas y Memoria</h1>
+        
+        <div class="instructions">
+            <p>1. Memoriza la secuencia de operaciones y resultados.</p>
+            <p>2. Luego tendrás que resolver las mismas operaciones de memoria.</p>
+            <p>3. Cada nivel añade una nueva operación a la secuencia.</p>
+            <p>4. Si fallas, volverás al inicio.</p>
+        </div>
+        
+        <div class="score-container">
+            <div class="level">Nivel: <span id="level">1</span></div>
+            <div class="score">Puntos: <span id="score">0</span></div>
+        </div>
+        
+        <div class="timer-bar">
+            <div id="timer-progress" class="timer-progress"></div>
+        </div>
+        
+        <div id="sequence-display" class="sequence-display"></div>
+        
+        <div id="operation-container" style="display: none;">
+            <div id="operation" class="operation"></div>
+            <input type="number" id="answer" class="input-answer" placeholder="Respuesta">
+            <br>
+            <button id="check-btn" class="btn">Comprobar</button>
+        </div>
+        
+        <div id="control-container">
+            <button id="start-btn" class="btn">Comenzar Juego</button>
+        </div>
+        
+        <div id="result" style="margin-top: 20px; font-weight: bold;"></div>
+    </div>
+
+    <script>
+        // Variables del juego
+        let level = 1;
+        let score = 0;
+        let sequence = [];
+        let currentStep = 0;
+        let isShowingSequence = false;
+        let userAnswers = [];
+        let timer;
+        let maxTimePerLevel = 10000; // 10 segundos en nivel 1
+        
+        // Operadores matemáticos
+        const operators = ['+', '-', '*'];
+        
+        // Elementos DOM
+        const levelEl = document.getElementById('level');
+        const scoreEl = document.getElementById('score');
+        const sequenceDisplayEl = document.getElementById('sequence-display');
+        const operationEl = document.getElementById('operation');
+        const answerEl = document.getElementById('answer');
+        const checkBtn = document.getElementById('check-btn');
+        const startBtn = document.getElementById('start-btn');
+        const operationContainerEl = document.getElementById('operation-container');
+        const controlContainerEl = document.getElementById('control-container');
+        const resultEl = document.getElementById('result');
+        const timerProgressEl = document.getElementById('timer-progress');
+        
+        // Iniciar juego
+        startBtn.addEventListener('click', startGame);
+        
+        // Verificar respuesta
+        checkBtn.addEventListener('click', checkAnswer);
+        
+        // Permitir pulsar Enter para enviar respuesta
+        answerEl.addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                checkAnswer();
+            }
+        });
+        
+        // Función para iniciar el juego
+        function startGame() {
+            level = 1;
+            score = 0;
+            updateDisplay();
+            createNewLevel();
+        }
+        
+        // Función para crear un nuevo nivel
+        function createNewLevel() {
+            sequence = [];
+            currentStep = 0;
+            userAnswers = [];
+            
+            // Generar nueva secuencia con operaciones aleatorias
+            for (let i = 0; i < level; i++) {
+                const operation = generateRandomOperation();
+                sequence.push(operation);
+            }
+            
+            showSequence();
+        }
+        
+        // Función para generar una operación aleatoria
+        function generateRandomOperation() {
+            const num1 = Math.floor(Math.random() * (level * 5 + 5)) + 1;
+            const num2 = Math.floor(Math.random() * (level * 2 + 5)) + 1;
+            const operatorIndex = Math.floor(Math.random() * operators.length);
+            const operator = operators[operatorIndex];
+            
+            let result;
+            switch (operator) {
+                case '+':
+                    result = num1 + num2;
+                    break;
+                case '-':
+                    // Asegurar que el resultado sea positivo
+                    if (num1 >= num2) {
+                        result = num1 - num2;
+                    } else {
+                        result = num2 - num1;
+                        return {
+                            num1: num2,
+                            num2: num1,
+                            operator,
+                            result
+                        };
+                    }
+                    break;
+                case '*':
+                    // Usar números más pequeños para multiplicación en niveles altos
+                    const factor1 = Math.floor(Math.random() * Math.min(10, level * 2 + 3)) + 1;
+                    const factor2 = Math.floor(Math.random() * Math.min(10, level + 2)) + 1;
+                    result = factor1 * factor2;
+                    return {
+                        num1: factor1,
+                        num2: factor2,
+                        operator,
+                        result
+                    };
+            }
+            
+            return {
+                num1,
+                num2,
+                operator,
+                result
+            };
+        }
+        
+        // Función para mostrar la secuencia
+        function showSequence() {
+            isShowingSequence = true;
+            sequenceDisplayEl.innerHTML = '';
+            operationContainerEl.style.display = 'none';
+            controlContainerEl.style.display = 'none';
+            resultEl.innerHTML = 'Memoriza la secuencia...';
+            
+            let index = 0;
+            
+            function displayNextOperation() {
+                if (index < sequence.length) {
+                    const op = sequence[index];
+                    sequenceDisplayEl.innerHTML = `${op.num1} ${op.operator} ${op.num2} = ${op.result}`;
+                    index++;
+                    setTimeout(displayNextOperation, 1500);  // Mostrar cada operación por 1.5 segundos
+                } else {
+                    // Terminar de mostrar la secuencia y empezar el modo de respuesta
+                    setTimeout(startAnswerMode, 500);
+                }
+            }
+            
+            displayNextOperation();
+        }
+        
+        // Función para iniciar el modo de respuesta
+        function startAnswerMode() {
+            isShowingSequence = false;
+            sequenceDisplayEl.innerHTML = '';
+            operationContainerEl.style.display = 'block';
+            resultEl.innerHTML = 'Recuerda y resuelve las operaciones';
+            currentStep = 0;
+            
+            // Mostrar la primera operación
+            showCurrentOperation();
+            
+            // Iniciar temporizador
+            startTimer();
+        }
+        
+        // Función para mostrar la operación actual
+        function showCurrentOperation() {
+            const op = sequence[currentStep];
+            operationEl.textContent = `${op.num1} ${op.operator} ${op.num2} = ?`;
+            answerEl.value = '';
+            answerEl.focus();
+        }
+        
+        // Función para verificar la respuesta
+        function checkAnswer() {
+            if (isShowingSequence) return;
+            
+            const op = sequence[currentStep];
+            const userAnswer = parseInt(answerEl.value);
+            
+            if (isNaN(userAnswer)) {
+                resultEl.innerHTML = 'Por favor ingresa un número';
+                return;
+            }
+            
+            if (userAnswer === op.result) {
+                userAnswers.push({
+                    operation: `${op.num1} ${op.operator} ${op.num2}`,
+                    expected: op.result,
+                    user: userAnswer,
+                    correct: true
+                });
+                
+                score += 10 * level;
+                updateDisplay();
+                
+                currentStep++;
+                
+                if (currentStep < sequence.length) {
+                    showCurrentOperation();
+                } else {
+                    clearTimeout(timer);
+                    completeLevel();
+                }
+            } else {
+                userAnswers.push({
+                    operation: `${op.num1} ${op.operator} ${op.num2}`,
+                    expected: op.result,
+                    user: userAnswer,
+                    correct: false
+                });
+                
+                gameOver(`¡Incorrecto! ${op.num1} ${op.operator} ${op.num2} = ${op.result}`);
+            }
+        }
+        
+        // Función para completar un nivel
+        function completeLevel() {
+            clearTimeout(timer);
+            level++;
+            operationContainerEl.style.display = 'none';
+            controlContainerEl.style.display = 'block';
+            
+            // Mostrar resumen de respuestas
+            let summaryHtml = '<h3>¡Nivel completado!</h3><ul style="list-style-type: none; padding: 0;">';
+            userAnswers.forEach(answer => {
+                summaryHtml += `<li>${answer.operation} = <span class="highlight">${answer.expected}</span></li>`;
+            });
+            summaryHtml += '</ul>';
+            
+            sequenceDisplayEl.innerHTML = summaryHtml;
+            resultEl.innerHTML = `¡Excelente! Has completado el nivel ${level-1}`;
+            startBtn.textContent = 'Siguiente Nivel';
+            updateDisplay();
+        }
+        
+        // Función para terminar el juego
+        function gameOver(message) {
+            clearTimeout(timer);
+            operationContainerEl.style.display = 'none';
+            controlContainerEl.style.display = 'block';
+            
+            // Mostrar resumen de respuestas
+            let summaryHtml = '<h3>Resumen de respuestas:</h3><ul style="list-style-type: none; padding: 0;">';
+            userAnswers.forEach((answer, index) => {
+                const className = answer.correct ? 'highlight' : 'wrong';
+                summaryHtml += `<li>${answer.operation} = <span class="${className}">${answer.user}</span> ${!answer.correct ? `(Correcto: ${answer.expected})` : ''}</li>`;
+            });
+            summaryHtml += '</ul>';
+            
+            sequenceDisplayEl.innerHTML = summaryHtml;
+            resultEl.innerHTML = message + '<br>¡Juego terminado!';
+            startBtn.textContent = 'Reiniciar Juego';
+        }
+        
+        // Función para actualizar la pantalla
+        function updateDisplay() {
+            levelEl.textContent = level;
+            scoreEl.textContent = score;
+        }
+        
+        // Función para iniciar el temporizador
+        function startTimer() {
+            // Ajustar el tiempo según el nivel (disminuye a medida que avanza)
+            const timeForLevel = Math.max(3000, maxTimePerLevel - (level - 1) * 500);
+            
+            // Reiniciar el estilo del progreso del temporizador
+            timerProgressEl.style.width = '100%';
+            timerProgressEl.style.transition = `width ${timeForLevel/1000}s linear`;
+            
+            // Forzar un reflow para que la transición funcione
+            timerProgressEl.offsetHeight;
+            
+            // Iniciar la transición
+            timerProgressEl.style.width = '0%';
+            
+            timer = setTimeout(() => {
+                gameOver('¡Se acabó el tiempo!');
+            }, timeForLevel);
+        }
+    </script>
+</body>
+</html>

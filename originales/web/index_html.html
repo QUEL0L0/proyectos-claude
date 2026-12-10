@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FitLife - Tu camino hacia el bienestar</title>
+<meta charset= "utf-8"/>
+<meta name="author" content="Pablo"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel= "stylesheet" type="text/css" href="estilowebb.css"/>
+</head>
+<body>
+
+<div class="header">
+  <h1>FitLife Center</h1>
+  <p>Transforma tu cuerpo, mejora tu vida</p>
+</div>
+<nav>
+<div class="topnav">
+  <a href="index.html">Inicio</a>
+  <a href="servicios.html">Servicios</a>
+  <a href="actividades.html">Actividades</a>
+  <a href="nutricion.html">Nutrición</a>
+  <a href="politica.html">Política de Privacidad</a>
+  <a href="#contact" style="float:right" id="contactBtn">Contáctanos</a>
+  <div id="contactDropdown" style="display:none; position:absolute; right:0; background-color:#f9f9f9; min-width:250px; box-shadow:0px 8px 16px 0px rgba(0,0,0,0.2); z-index:1; padding:15px; border-radius:8px; margin-top:50px;">
+    <h4>Ponte en contacto con nosotros</h4>
+    <p>Email: <a href="mailto:info@fitlifecenter.com">info@fitlifecenter.com</a></p>
+    <p>Teléfono: 900 123 456</p>
+    <p>Horario de atención: L-V 8:00-21:00</p>
+  </div>
+</div>
+</nav>
+
+
+<div class="row">
+  <div class="leftcolumn">
+    <div class="card">
+      <h2>Descubre el nuevo concepto de bienestar</h2>
+      <h5>Entrenamiento personalizado para todos los niveles - Mayo 2025</h5>
+      <div class="fakeimg" style="height:200px;">Imagen de nuestras instalaciones modernas</div>
+      <p>Tu viaje hacia la mejor versión de ti mismo comienza aquí</p>
+      <p>En FitLife Center creemos que el ejercicio no solo transforma tu cuerpo, sino tu vida entera. Nuestros entrenadores certificados diseñan programas adaptados a tus objetivos específicos, ya sea perder peso, ganar masa muscular o mejorar tu resistencia. Con instalaciones de última generación y una comunidad que te apoya, verás resultados sostenibles que van más allá del gimnasio.</p>
+    </div>
+    <div class="card">
+      <h2>Actividades exclusivas para miembros</h2>
+      <h5>Nuevas clases disponibles - Mayo 2025</h5>
+      <div class="fakeimg" style="height:200px;">Imagen de clase grupal de HIIT</div>
+      <p>Descubre nuestras clases grupales que revolucionarán tu rutina</p>
+      <p>Desde yoga terapéutico hasta entrenamiento de alta intensidad (HIIT), nuestras clases grupales están diseñadas para mantenerte motivado mientras alcanzas tus metas de fitness. Nuestros instructores expertos te guiarán en cada paso, asegurando la correcta ejecución y maximizando los beneficios de cada rutina. Además, ofrecemos opciones virtuales para que puedas entrenar desde cualquier lugar.</p>
+    </div>
+    <div class="card">
+      <h2>Transforma tu vida con FitLife</h2>
+      <h5>Resultados reales, cambios duraderos - Mayo 2025</h5>
+      <div class="fakeimg" style="height:200px;">Historias de éxito de nuestros miembros</div>
+      <p>Más que un gimnasio, somos tu comunidad de bienestar</p>
+      <p>En FitLife Center no solo nos enfocamos en resultados físicos, sino en crear hábitos saludables para toda la vida. Nuestro enfoque integral combina ejercicio científicamente respaldado, nutrición personalizada y apoyo mental para ayudarte a superar barreras. Con más de 5,000 miembros satisfechos, hemos desarrollado un método probado que funciona para personas de todas las edades y condiciones físicas.</p>
+      <p>Únete hoy y descubre por qué somos el centro de bienestar más recomendado de la ciudad. Tu primera sesión de evaluación es completamente gratuita y sin compromiso.</p>
+    </div>
+  </div>
+  <div class="rightcolumn">
+    <div class="card">
+      <h2>Sobre Nosotros</h2>
+      <div class="fakeimg" style="height:100px;">Equipo de entrenadores</div>
+      <p>FitLife Center nació con la misión de transformar el concepto tradicional de gimnasio. Creemos en un enfoque holístico que integra ejercicio, nutrición y bienestar mental para resultados duraderos.</p>
+    </div>
+    <div class="card">
+      <h3>Programas Populares</h3>
+      <div class="fakeimg"><p>Bootcamp Intensivo</p></div>
+      <div class="fakeimg"><p>Yoga para Principiantes</p></div>
+      <div class="fakeimg"><p>Entrenamiento Funcional</p></div>
+    </div>
+    <div class="card">
+      <h3>Síguenos</h3>
+      <p>Únete a nuestra comunidad en redes sociales para consejos diarios, motivación y promociones exclusivas.</p>
+    </div>
+    <div class="card">
+      <h3>Próximos Eventos</h3>
+      <p><strong>26 Mayo</strong> - Masterclass gratuita de Yoga</p>
+      <p><strong>2 Junio</strong> - Maratón de Spinning solidario</p>
+      <p><strong>15 Junio</strong> - Taller de nutrición deportiva</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <h2>FitLife Center - Tu camino hacia el bienestar</h2>
+  <p>© 2025 FitLife Center | <a href="politica.html">Política de Privacidad</a> | <a href="#contact" id="footerContact">Contacto</a></p>
+</div>
+
+<script>
+  document.getElementById('contactBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    var dropdown = document.getElementById('contactDropdown');
+    if (dropdown.style.display === 'none') {
+      dropdown.style.display = 'block';
+    } else {
+      dropdown.style.display = 'none';
+    }
+  });
+  
+  document.getElementById('footerContact').addEventListener('click', function(e) {
+    e.preventDefault();
+    var dropdown = document.getElementById('contactDropdown');
+    dropdown.style.display = 'block';
+    window.scrollTo(0, 0);
+  });
+  
+  window.addEventListener('click', function(e) {
+    if (!e.target.matches('#contactBtn') && !e.target.matches('#footerContact')) {
+      var dropdown = document.getElementById('contactDropdown');
+      if (dropdown.style.display === 'block') {
+        dropdown.style.display = 'none';
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
